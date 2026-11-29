@@ -9,6 +9,8 @@ import Login from "./auth/Login";
 import Signup from "./auth/Signup";
 import ProtectedRoute from "./auth/ProtectedRoute";
 
+import { createRoom as createRoomAPI } from "./services/room";
+
 function CollaborationApp() {
   const [connected, setConnected] = useState(false);
 
@@ -51,7 +53,7 @@ function CollaborationApp() {
     function handleRoomJoined(data) {
   setRoomId(data.roomId);
   setParticipants(data.participants);
-  setIsInitiator(false);
+  setIsInitiator(data.isInitiator);
   setMessage("Joined room successfully!");
 }
      // Room error
@@ -97,10 +99,22 @@ function CollaborationApp() {
   }, []);
 
   // Create a new room
-  function createRoom() {
-    setMessage("");
-    socket.emit("room:create");
+  // function createRoom() {
+  //   setMessage("");
+  //   socket.emit("room:create");
+  // }
+  async function createRoom() {
+  setMessage("");
+  try {
+    const room = await createRoomAPI();
+    // Join the MongoDB room through Socket.IO
+    socket.emit("room:join", {
+      roomId: room.roomId,
+    });
+  } catch (error) {
+    setMessage(error.message || "Unable to create room");
   }
+}
 
   // Join an existing room
   function joinRoom(e) {
