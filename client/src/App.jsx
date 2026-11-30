@@ -4,7 +4,7 @@ import "./App.css";
 import CodeEditor from "./features/editor/CodeEditor";
 import VideoCall from "./features/video/VideoCall";
 import LandingPage from "./landing/LandingPage";
-import { Routes, Route, useNavigate, Navigate } from "react-router-dom";
+import { Routes, Route, useNavigate, Navigate, useOutletContext } from "react-router-dom";
 import Login from "./auth/Login";
 import Signup from "./auth/Signup";
 import ProtectedRoute from "./auth/ProtectedRoute";
@@ -12,6 +12,7 @@ import ProtectedRoute from "./auth/ProtectedRoute";
 import { createRoom as createRoomAPI } from "./services/room";
 
 function CollaborationApp() {
+  const user = useOutletContext();
   const [connected, setConnected] = useState(false);
 
   const [roomId, setRoomId] = useState("");
@@ -169,22 +170,29 @@ function CollaborationApp() {
         {!roomId && (
           <section className="room-card">
             <div className="room-heading">
-              <h2>Start your coding session</h2>
-              <p>Create a room or join your partner's room.</p>
+              <h2>Welcome, {user.name}!</h2>
+              <p>
+                {user.role === "interviewer"
+                  ? "Create a room and start your interview."
+                  : "Enter your interview room ID to get started."}
+              </p>
             </div>
 
+            {user.role === "interviewer" && (
             <button
               className="primary-btn"
               onClick={createRoom}
               disabled={!connected}
-            >
-              + Create New Room
-            </button>
+            > + Create New Room </button>
+            )}
 
-            <div className="room-divider">
-              <span>OR</span>
-            </div>
+            {/* {user.role === "interviewer" && (
+              <div className="room-divider">
+                <span>OR</span>
+              </div>
+            )} */}
 
+            {user.role === "candidate" && (
             <form className="join-section" onSubmit={joinRoom}>
               <label htmlFor="roomId">Join with Room ID</label>
 
@@ -205,6 +213,7 @@ function CollaborationApp() {
                 Join Room
               </button>
             </form>
+            )}
 
             {message && (
               <p className="message">{message}</p>
@@ -230,10 +239,15 @@ function CollaborationApp() {
                 <span className="participant-dot"></span>
                 {participants}/2 Participants
               </div>
+              {!isInitiator && (
+                <button
+                  className="leave-btn"
+                  onClick={leaveRoom}
+                >
+                  Leave Room
+                </button>
+              )}
 
-              <button className="leave-btn" onClick={leaveRoom}>
-                Leave Room
-              </button>
               {isInitiator && (
                 <button
                   className="leave-btn"
@@ -273,15 +287,6 @@ function CollaborationApp() {
   );
 }
 
-// function App() {
-//   const [showWorkspace, setShowWorkspace] = useState(false);
-
-//   if (!showWorkspace) {
-//     return <LandingPage onGetStarted={() => setShowWorkspace(true)} />;
-//   }
-
-//   return <CollaborationApp />;
-// }
 
 function App() {
   const navigate = useNavigate();
