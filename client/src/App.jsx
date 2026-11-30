@@ -33,11 +33,6 @@ function CollaborationApp() {
       setMessage("Disconnected from server. Please reconnect.");
     }
     // Room created successfully
-    // function handleRoomCreated(data) {
-    //   setRoomId(data.roomId);
-    //   setParticipants(data.participants);
-    //   setMessage("Room created successfully!");
-    // }
     function handleRoomCreated(data) {
   setRoomId(data.roomId);
   setParticipants(data.participants);
@@ -45,11 +40,6 @@ function CollaborationApp() {
   setMessage("Room created successfully!");
 }
      // Room joined successfully
-    // function handleRoomJoined(data) {
-    //   setRoomId(data.roomId);
-    //   setParticipants(data.participants);
-    //   setMessage("Joined room successfully!");
-    // }
     function handleRoomJoined(data) {
   setRoomId(data.roomId);
   setParticipants(data.participants);
@@ -71,6 +61,16 @@ function CollaborationApp() {
       setParticipants(data.participants);
       setMessage("Your partner left the room.");
     }
+
+    function handleRoomCompleted(data) {
+      socket.emit("room:leave");
+
+      setRoomId("");
+      setRoomInput("");
+      setParticipants(0);
+      setIsInitiator(false);
+      setMessage(data.message || "Interview completed!");
+}
      // Register event listeners
     socket.on("connect", handleConnect);
     socket.on("disconnect", handleDisconnect);
@@ -80,7 +80,7 @@ function CollaborationApp() {
     socket.on("room:error", handleRoomError);
     socket.on("room:user-joined", handleUserJoined);
     socket.on("room:user-left", handleUserLeft);
-
+    socket.on("room:completed", handleRoomCompleted);
     socket.connect();
 
      // Cleanup
@@ -93,16 +93,11 @@ function CollaborationApp() {
       socket.off("room:error", handleRoomError);
       socket.off("room:user-joined", handleUserJoined);
       socket.off("room:user-left", handleUserLeft);
-
+      socket.off("room:completed", handleRoomCompleted);
       socket.disconnect();
     };
   }, []);
 
-  // Create a new room
-  // function createRoom() {
-  //   setMessage("");
-  //   socket.emit("room:create");
-  // }
   async function createRoom() {
   setMessage("");
   try {
@@ -239,6 +234,14 @@ function CollaborationApp() {
               <button className="leave-btn" onClick={leaveRoom}>
                 Leave Room
               </button>
+              {isInitiator && (
+                <button
+                  className="leave-btn"
+                  onClick={() => socket.emit("room:complete")}
+                >
+                  End Interview
+                </button>
+              )}
             </div>
 
             {message && (
