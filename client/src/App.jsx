@@ -4,12 +4,15 @@ import "./App.css";
 import CodeEditor from "./features/editor/CodeEditor";
 import VideoCall from "./features/video/VideoCall";
 import LandingPage from "./landing/LandingPage";
-import { Routes, Route, useNavigate, Navigate } from "react-router-dom";
+import { Routes, Route, useNavigate, Navigate, useOutletContext } from "react-router-dom";
 import Login from "./auth/Login";
 import Signup from "./auth/Signup";
 import ProtectedRoute from "./auth/ProtectedRoute";
 
+import { createRoom as createRoomAPI } from "./services/room";
+
 function CollaborationApp() {
+  const user = useOutletContext();
   const [connected, setConnected] = useState(false);
 
   const [roomId, setRoomId] = useState("");
@@ -31,11 +34,6 @@ function CollaborationApp() {
       setMessage("Disconnected from server. Please reconnect.");
     }
     // Room created successfully
-    // function handleRoomCreated(data) {
-    //   setRoomId(data.roomId);
-    //   setParticipants(data.participants);
-    //   setMessage("Room created successfully!");
-    // }
     function handleRoomCreated(data) {
   setRoomId(data.roomId);
   setParticipants(data.participants);
@@ -43,15 +41,10 @@ function CollaborationApp() {
   setMessage("Room created successfully!");
 }
      // Room joined successfully
-    // function handleRoomJoined(data) {
-    //   setRoomId(data.roomId);
-    //   setParticipants(data.participants);
-    //   setMessage("Joined room successfully!");
-    // }
     function handleRoomJoined(data) {
   setRoomId(data.roomId);
   setParticipants(data.participants);
-  setIsInitiator(false);
+  setIsInitiator(data.isInitiator);
   setMessage("Joined room successfully!");
 }
      // Room error
@@ -69,6 +62,16 @@ function CollaborationApp() {
       setParticipants(data.participants);
       setMessage("Your partner left the room.");
     }
+
+    function handleRoomCompleted(data) {
+      socket.emit("room:leave");
+
+      setRoomId("");
+      setRoomInput("");
+      setParticipants(0);
+      setIsInitiator(false);
+      setMessage(data.message || "Interview completed!");
+}
      // Register event listeners
     socket.on("connect", handleConnect);
     socket.on("disconnect", handleDisconnect);
@@ -78,7 +81,7 @@ function CollaborationApp() {
     socket.on("room:error", handleRoomError);
     socket.on("room:user-joined", handleUserJoined);
     socket.on("room:user-left", handleUserLeft);
-
+    socket.on("room:completed", handleRoomCompleted);
     socket.connect();
 
      // Cleanup
@@ -91,16 +94,23 @@ function CollaborationApp() {
       socket.off("room:error", handleRoomError);
       socket.off("room:user-joined", handleUserJoined);
       socket.off("room:user-left", handleUserLeft);
-
+      socket.off("room:completed", handleRoomCompleted);
       socket.disconnect();
     };
   }, []);
 
-  // Create a new room
-  function createRoom() {
-    setMessage("");
-    socket.emit("room:create");
+  async function createRoom() {
+  setMessage("");
+  try {
+    const room = await createRoomAPI();
+    // Join the MongoDB room through Socket.IO
+    socket.emit("room:join", {
+      roomId: room.roomId,
+    });
+  } catch (error) {
+    setMessage(error.message || "Unable to create room");
   }
+}
 
   // Join an existing room
   function joinRoom(e) {
@@ -160,22 +170,29 @@ function CollaborationApp() {
         {!roomId && (
           <section className="room-card">
             <div className="room-heading">
-              <h2>Start your coding session</h2>
-              <p>Create a room or join your partner's room.</p>
+              <h2>Welcome, {user.name}!</h2>
+              <p>
+                {user.role === "interviewer"
+                  ? "Create a room and start your interview."
+                  : "Enter your interview room ID to get started."}
+              </p>
             </div>
 
+            {user.role === "interviewer" && (
             <button
               className="primary-btn"
               onClick={createRoom}
               disabled={!connected}
-            >
-              + Create New Room
-            </button>
+            > + Create New Room </button>
+            )}
 
-            <div className="room-divider">
-              <span>OR</span>
-            </div>
+            {/* {user.role === "interviewer" && (
+              <div className="room-divider">
+                <span>OR</span>
+              </div>
+            )} */}
 
+            {user.role === "candidate" && (
             <form className="join-section" onSubmit={joinRoom}>
               <label htmlFor="roomId">Join with Room ID</label>
 
@@ -196,6 +213,7 @@ function CollaborationApp() {
                 Join Room
               </button>
             </form>
+            )}
 
             {message && (
               <p className="message">{message}</p>
@@ -221,10 +239,23 @@ function CollaborationApp() {
                 <span className="participant-dot"></span>
                 {participants}/2 Participants
               </div>
+              {!isInitiator && (
+                <button
+                  className="leave-btn"
+                  onClick={leaveRoom}
+                >
+                  Leave Room
+                </button>
+              )}
 
-              <button className="leave-btn" onClick={leaveRoom}>
-                Leave Room
-              </button>
+              {isInitiator && (
+                <button
+                  className="leave-btn"
+                  onClick={() => socket.emit("room:complete")}
+                >
+                  End Interview
+                </button>
+              )}
             </div>
 
             {message && (
@@ -256,15 +287,6 @@ function CollaborationApp() {
   );
 }
 
-// function App() {
-//   const [showWorkspace, setShowWorkspace] = useState(false);
-
-//   if (!showWorkspace) {
-//     return <LandingPage onGetStarted={() => setShowWorkspace(true)} />;
-//   }
-
-//   return <CollaborationApp />;
-// }
 
 function App() {
   const navigate = useNavigate();

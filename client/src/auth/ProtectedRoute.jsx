@@ -25,7 +25,7 @@ function ProtectedRoute() {
     return <div>Checking authentication...</div>;
   }
 
-  return user ? <Outlet /> : <Navigate to="/login" replace />;
+  return user ? <Outlet context={user} /> : <Navigate to="/login" replace />;
 }
 
 export default ProtectedRoute;
