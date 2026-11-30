@@ -22,7 +22,7 @@ async function leaveRoom(disconnecting = false) {
 
  const userId = socket.data.user.id;
 const role = socket.data.user.role;
-
+let interviewerEndedRoom = false;
 if (role === "candidate") {
   // Release candidate slot
   await Room.updateOne(
@@ -41,7 +41,7 @@ if (role === "candidate") {
   );
 } else if (role === "interviewer") {
   // End room when interviewer leaves
-  await Room.updateOne(
+  const result = await Room.updateOne(
     {
       roomId,
       interviewer: userId,
@@ -55,6 +55,8 @@ if (role === "candidate") {
       },
     }
   );
+
+  interviewerEndedRoom = result.modifiedCount > 0;
 }
 
   socket.data.roomId = null;
@@ -64,7 +66,11 @@ if (role === "candidate") {
     socketId: socket.id,
     participants: members ? members.size : 0,
   });
-
+  if (interviewerEndedRoom) {
+  io.to(roomId).emit("room:completed", {
+    message: "Interviewer left. Interview has ended.",
+  });
+}
   console.log(`${socket.id} left room ${roomId}`);
 }
 
