@@ -8,7 +8,7 @@ import { Routes, Route, useNavigate, Navigate } from "react-router-dom";
 import Login from "./auth/Login";
 import Signup from "./auth/Signup";
 import ProtectedRoute from "./auth/ProtectedRoute";
-import AIInterviewLanding from "./features/ai-interview/AIInterviewLanding";
+import AIInterviewFlow from "./features/ai-interview/AIInterviewFlow";
 
 function CollaborationApp() {
   const [connected, setConnected] = useState(false);
@@ -281,7 +281,10 @@ function App() {
       />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
-      <Route path="/ai-interview" element={<AIInterviewLanding onBack={() => navigate("/")} />} />
+      <Route
+        path="/ai-interview"
+        element={<AIInterviewFlow onBack={() => navigate("/")} />}
+      />
       {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
         <Route path="/workspace" element={<CollaborationApp />} />
