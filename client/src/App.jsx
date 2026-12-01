@@ -303,13 +303,13 @@ function App() {
       />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
-      <Route
-        path="/ai-interview"
-        element={<AIInterviewFlow onBack={() => navigate("/")} />}
-      />
       {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
         <Route path="/workspace" element={<CollaborationApp />} />
+        <Route
+          path="/ai-interview"
+          element={<AIInterviewFlow onBack={() => navigate("/workspace")} />}
+        />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
