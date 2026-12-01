@@ -1,143 +1,198 @@
-* {
-  box-sizing: border-box;
+:root {
+  --app-ink: #20231f;
+  --app-muted: #777c73;
+  --app-sage: #71816c;
+  --app-sage-light: #e9ede5;
+  --app-cream: #f4ede0;
+  --app-tomato: #ff6b5b;
+  --app-white: #fffdf8;
+  --app-border: rgba(32, 35, 31, 0.12);
+  --app-shadow: 0 16px 42px rgba(49, 58, 45, 0.08);
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #ffffff;
-  color: #222222;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 .app-container {
   min-height: 100vh;
-  background: #ffffff;
+  color: var(--app-ink);
+  background:
+    radial-gradient(
+      ellipse at 50% 75%,
+      rgba(156, 171, 152, 0.17),
+      transparent 40%
+    ),
+    var(--app-cream);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+.app-container button,
+.app-container input,
+.app-container select {
+  font: inherit;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
 .app-header {
-  height: 65px;
-  padding: 0 5%;
+  width: min(1240px, calc(100% - 64px));
+  height: 84px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #dddddd;
-  background: #ffffff;
+  border-bottom: 1px solid var(--app-border);
 }
 
 .brand h1 {
   margin: 0;
-  font-size: 24px;
+  color: var(--app-ink);
+  font-size: 21px;
+  font-weight: 740;
+  letter-spacing: -0.8px;
 }
 
 .brand h1 span {
-  color: #222222;
+  color: var(--app-tomato);
 }
 
 .brand p {
   margin: 4px 0 0;
-  color: #777777;
-  font-size: 12px;
+  color: var(--app-muted);
+  font-size: 11px;
 }
 
 .connection {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  padding: 8px 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  color: var(--app-muted);
+  background: rgba(255, 255, 255, 0.35);
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .connection-dot,
 .participant-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
   border-radius: 50%;
-  background: #999999;
+  background: #999;
 }
 
 .online .connection-dot,
 .participant-dot {
-  background: #22a06b;
+  background: #718f68;
+  box-shadow: 0 0 0 3px rgba(113, 143, 104, 0.12);
 }
 
 .offline .connection-dot {
-  background: #dc4444;
+  background: #dc5b50;
 }
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
 
 .app-main {
-  width: 95%;
-  max-width: 1500px;
-  margin: 35px auto;
-  padding: 0 15px;
+  width: min(1240px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 55px 0 80px;
 }
 
+/* =========================================
+   DASHBOARD ROOM CARD
+========================================= */
+
 .room-card {
-  max-width: 480px;
-  margin: 60px auto;
-  padding: 35px;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  background: #ffffff;
+  width: 100%;
+  max-width: 510px;
+  margin: 35px auto;
+  padding: 40px;
+  border: 1px solid rgba(44, 55, 42, 0.12);
+  border-radius: 15px;
+  background: rgba(255, 253, 248, 0.88);
+  box-shadow: var(--app-shadow);
+  animation: dashboard-enter 0.5s ease both;
 }
 
 .room-heading {
-  text-align: center;
   margin-bottom: 30px;
+  text-align: center;
 }
 
 .room-heading h2 {
-  font-size: 24px;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
+  color: var(--app-ink);
+  font: 400 32px/1.2 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.8px;
 }
 
 .room-heading p {
-  color: #777777;
-  font-size: 14px;
+  margin: 0;
+  color: var(--app-muted);
+  font-size: 13px;
+  line-height: 1.7;
 }
 
-button,
-input {
-  font: inherit;
-}
+/* =========================================
+   BUTTONS
+========================================= */
 
-button {
+.app-container button {
   cursor: pointer;
-  border: 1px solid #cccccc;
-  border-radius: 5px;
-  padding: 11px 16px;
-  font-weight: 600;
-  background: #f5f5f5;
-  color: #222222;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-button:hover {
-  background: #eaeaea;
-}
-
-button:disabled {
-  opacity: 0.5;
+.app-container button:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
+  transform: none;
 }
 
 .primary-btn,
 .secondary-btn {
   width: 100%;
-  background: #222222;
-  color: #ffffff;
-  border-color: #222222;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--app-tomato);
+  border-radius: 8px;
+  color: white;
+  background: var(--app-tomato);
+  box-shadow: 0 5px 0 rgba(117, 53, 44, 0.15);
+  font-size: 13px;
+  font-weight: 650;
 }
 
-.primary-btn:hover,
-.secondary-btn:hover {
-  background: #444444;
+.primary-btn:hover:not(:disabled),
+.secondary-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #ed5d4d;
+  box-shadow: 0 8px 18px rgba(214, 91, 74, 0.2);
 }
 
 .room-divider {
   display: flex;
   align-items: center;
   gap: 15px;
-  margin: 25px 0;
-  color: #888888;
-  font-size: 12px;
+  margin: 27px 0;
+  color: #96998f;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
 .room-divider::before,
@@ -145,46 +200,148 @@ button:disabled {
   content: "";
   height: 1px;
   flex: 1;
-  background: #dddddd;
+  background: var(--app-border);
 }
+
+/* =========================================
+   JOIN ROOM FORM
+========================================= */
 
 .join-section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .join-section label {
-  font-size: 14px;
-  font-weight: 600;
+  color: #4f554c;
+  font-size: 12px;
+  font-weight: 650;
 }
 
 .join-section input {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #cccccc;
-  border-radius: 5px;
+  min-height: 47px;
+  padding: 0 13px;
+  border: 1px solid rgba(32, 35, 31, 0.16);
+  border-radius: 8px;
   outline: none;
-  background: #ffffff;
-  color: #222222;
+  color: var(--app-ink);
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.join-section input::placeholder {
+  color: #999c94;
 }
 
 .join-section input:focus {
-  border-color: #777777;
+  border-color: var(--app-sage);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(113, 129, 108, 0.13);
 }
 
+/* =========================================
+   STATUS MESSAGES
+========================================= */
+
 .message {
-  color: #555555;
-  font-size: 14px;
+  margin: 18px 0 0;
+  padding: 11px 14px;
+  border: 1px solid rgba(113, 129, 108, 0.2);
+  border-radius: 8px;
+  color: #586650;
+  background: rgba(233, 237, 229, 0.75);
+  font-size: 12px;
+  line-height: 1.6;
   text-align: center;
-  margin-top: 15px;
+  overflow-wrap: anywhere;
 }
+
+/* =========================================
+   WORKSPACE
+========================================= */
 
 .workspace {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  animation: dashboard-enter 0.4s ease both;
 }
+
+.room-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 20px 22px;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.9);
+  box-shadow: 0 5px 20px rgba(49, 58, 45, 0.04);
+}
+
+.room-info h2 {
+  margin: 5px 0 0;
+  color: var(--app-ink);
+  font: 400 25px Georgia, "Times New Roman", serif;
+  letter-spacing: -0.5px;
+}
+
+.room-label {
+  color: var(--app-sage);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.copy-btn {
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid var(--app-border);
+  border-radius: 7px;
+  color: var(--app-ink);
+  background: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.copy-btn:hover {
+  border-color: var(--app-sage);
+  background: var(--app-sage-light);
+}
+
+.participant-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--app-muted);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.leave-btn {
+  min-height: 39px;
+  margin-left: auto;
+  padding: 0 15px;
+  border: 1px solid rgba(214, 91, 74, 0.35);
+  border-radius: 7px;
+  color: #b44b40;
+  background: rgba(255, 107, 91, 0.07);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.leave-btn:hover {
+  border-color: var(--app-tomato);
+  background: rgba(255, 107, 91, 0.14);
+}
+
+
+/* =========================================
+   VIDEO + EDITOR LAYOUT
+========================================= */
 
 .workspace-content {
   display: grid;
@@ -196,39 +353,117 @@ button:disabled {
 .video-column {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   min-width: 0;
 }
 
 .editor-column {
   min-width: 0;
-  border: 1px solid #dddddd;
-  border-radius: 6px;
   overflow: hidden;
-  background: #ffffff;
+  border: 1px solid rgba(44, 55, 42, 0.13);
+  border-radius: 11px;
+  background: #fffdf8;
+  box-shadow: 0 8px 25px rgba(49, 58, 45, 0.05);
 }
+
+/* =========================================
+   VIDEO CARDS
+========================================= */
 
 .remote-video-card {
   width: 100%;
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: rgba(255, 253, 248, 0.9);
 }
 
 .remote-video-card h3 {
-  font-size: 16px;
   margin: 0 0 12px;
+  color: var(--app-ink);
+  font-size: 13px;
+  font-weight: 650;
 }
 
 .remote-video-placeholder {
+  display: flex;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #f3f3f3;
-  border: 1px solid #dddddd;
-  border-radius: 5px;
-  display: flex;
-  justify-content: center;
   align-items: center;
-  color: #777777;
-  font-size: 14px;
+  justify-content: center;
+  border: 1px solid rgba(32, 35, 31, 0.1);
+  border-radius: 7px;
+  color: var(--app-muted);
+  background: #e9ede5;
+  font-size: 12px;
 }
+
+/* =========================================
+   EDITOR TOOLBAR
+========================================= */
+
+.editor-panel {
+  width: 100%;
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--app-border);
+  background: #fffdf8;
+}
+
+.editor-toolbar h2 {
+  margin: 0;
+  color: var(--app-ink);
+  font: 400 21px Georgia, "Times New Roman", serif;
+}
+
+.editor-toolbar p {
+  margin: 5px 0 0;
+  color: var(--app-muted);
+  font-size: 11px;
+}
+
+.editor-toolbar select {
+  min-height: 36px;
+  padding: 0 30px 0 11px;
+  border: 1px solid var(--app-border);
+  border-radius: 7px;
+  outline: none;
+  color: var(--app-ink);
+  background: white;
+  font-size: 12px;
+}
+
+.editor-toolbar select:focus {
+  border-color: var(--app-sage);
+  box-shadow: 0 0 0 3px rgba(113, 129, 108, 0.12);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes dashboard-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 850px) {
   .workspace-content {
@@ -239,105 +474,72 @@ button:disabled {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 550px) {
-  .video-column {
-    grid-template-columns: 1fr;
+  .room-info {
+    gap: 12px;
   }
-}
-
-.room-info {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  padding: 18px;
-  border: 1px solid #dddddd;
-  border-radius: 7px;
-  background: #ffffff;
-}
-
-.room-info h2 {
-  margin: 5px 0 0;
-}
-
-.room-label {
-  color: #777777;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.copy-btn {
-  background: #f1f1f1;
-}
-
-.participant-info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #555555;
-  font-size: 13px;
-}
-
-.leave-btn {
-  margin-left: auto;
-  background: #ffffff;
-  color: #b42318;
-  border-color: #b42318;
-}
-
-.leave-btn:hover {
-  background: #fff1f0;
 }
 
 @media (max-width: 600px) {
   .app-header {
-    padding: 0 15px;
+    width: calc(100% - 36px);
+    height: 72px;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+  }
+
+  .brand p {
+    font-size: 10px;
+  }
+
+  .connection {
+    padding: 7px 9px;
+    font-size: 10px;
   }
 
   .app-main {
-    margin: 25px auto;
+    width: calc(100% - 36px);
+    padding: 30px 0 55px;
   }
 
   .room-card {
-    padding: 22px;
+    margin: 15px auto;
+    padding: 27px 21px;
   }
 
-  .leave-btn {
+  .room-heading h2 {
+    font-size: 28px;
+  }
+
+  .video-column {
+    grid-template-columns: 1fr;
+  }
+
+  .room-info {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .room-info h2 {
+    font-size: 22px;
+  }
+
+  .room-info .leave-btn {
     margin-left: 0;
   }
+
+  .editor-toolbar {
+    padding: 13px;
+  }
 }
 
-
-.editor-panel {
-  width: 100%;
-}
-
-.editor-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px;
-  border-bottom: 1px solid #dddddd;
-  gap: 15px;
-}
-
-.editor-toolbar h2 {
-  margin: 0;
-  font-size: 18px;
-}
-
-.editor-toolbar p {
-  margin: 5px 0 0;
-  color: #777777;
-  font-size: 12px;
-}
-
-.editor-toolbar select {
-  padding: 8px 12px;
-  border: 1px solid #cccccc;
-  border-radius: 5px;
-  background: white;
-  color: #222222;
+@media (prefers-reduced-motion: reduce) {
+  .app-container *,
+  .app-container *::before,
+  .app-container *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }
