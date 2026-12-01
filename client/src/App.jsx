@@ -8,6 +8,7 @@ import { Routes, Route, useNavigate, Navigate, useOutletContext } from "react-ro
 import Login from "./auth/Login";
 import Signup from "./auth/Signup";
 import ProtectedRoute from "./auth/ProtectedRoute";
+import AIInterviewFlow from "./features/ai-interview/AIInterviewFlow";
 
 import { createRoom as createRoomAPI } from "./services/room";
 
@@ -305,6 +306,10 @@ function App() {
       {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
         <Route path="/workspace" element={<CollaborationApp />} />
+        <Route
+          path="/ai-interview"
+          element={<AIInterviewFlow onBack={() => navigate("/workspace")} />}
+        />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
