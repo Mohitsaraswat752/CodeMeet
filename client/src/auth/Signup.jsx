@@ -1,11 +1,12 @@
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { registerUser } from "../services/auth";
 import "./Auth.css";
 
 function Signup() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -31,7 +32,7 @@ function Signup() {
 
     try {
       await registerUser(formData);
-      navigate("/login");
+      navigate("/login", { state: location.state, replace: true });
     } catch (err) {
       setError(err.message || "Registration failed");
     } finally {
@@ -45,7 +46,7 @@ function Signup() {
         <Link className="auth-brand" to="/" aria-label="CodeMeet home">
           <span className="auth-brand-mark" aria-hidden="true">{"</>"}</span><span>CodeMeet</span>
         </Link>
-        <span className="auth-nav-note">Already a member? <Link to="/login">Log in</Link></span>
+        <span className="auth-nav-note">Already a member? <Link to="/login" state={location.state}>Log in</Link></span>
       </header>
       <main className="auth-main">
         <section className="auth-intro">
@@ -105,7 +106,7 @@ function Signup() {
         </button>
 
         <p className="auth-switch">
-          Already have an account? <Link to="/login">Login</Link>
+          Already have an account? <Link to="/login" state={location.state}>Login</Link>
         </p>
       </form>
       </main>

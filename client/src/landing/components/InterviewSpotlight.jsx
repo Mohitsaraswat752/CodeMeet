@@ -1,0 +1,9 @@
+import { Link } from "react-router-dom";
+import Reveal from "./Reveal";
+
+export default function InterviewSpotlight() {
+  return <section className="interview-section" id="ai-interviewer"><div className="interview-shell">
+    <Reveal className="interview-copy"><span className="section-kicker">YOUR FRIENDLY PRACTICE ROUND</span><h2>Interviews are weird.<br/><em>Practice makes them less weird.</em></h2><p>Meet the AI Interviewer: a low-pressure place to sharpen your stories, work through questions, and get useful feedback before the real thing.</p><ul><li><span>✓</span> Practice at your own pace</li><li><span>✓</span> Feedback you can actually use</li><li><span>✓</span> No judgment. No awkward silence.</li></ul><Link className="primary-cta" to="/ai-interview">Try AI Interviewer <span aria-hidden="true">↗</span></Link></Reveal>
+    <Reveal className="interview-demo" delay={120}><div className="retro-window interview-window"><div className="window-bar"><div className="window-dots"><i/><i/><i/></div><span className="window-title">practice-room.exe</span><span className="live-indicator"><i/> ROUND 01</span></div><div className="interview-chat"><span className="chat-label">YOUR INTERVIEWER <i>AI</i></span><div className="chat-question">Tell me about a project where you had to make a tricky technical trade-off.</div><div className="chat-answer"><b>You</b><span>I chose the simpler approach first, so we could ship and learn...</span><i className="typing-dots"><i/><i/><i/></i></div><div className="feedback-card"><div className="score-ring"><b>84</b><small>/100</small></div><div><b>Nice, clear answer.</b><p>Try adding one concrete outcome. You’ve got this.</p></div><span className="feedback-spark">✳</span></div><div className="chat-compose"><span>Say it in your own words...</span><button type="button" aria-label="Start voice practice">●</button></div></div></div><span className="interview-sticker">YOU'VE GOT THIS ✦</span></Reveal>
+  </div></section>;
+}

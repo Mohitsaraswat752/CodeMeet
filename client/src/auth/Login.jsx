@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { loginUser } from "../services/auth";
 import "./Auth.css";
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -28,7 +29,8 @@ function Login() {
 
     try {
       await loginUser(formData);
-      navigate("/workspace");
+      const destination = location.state?.from;
+      navigate(destination?.pathname ? `${destination.pathname}${destination.search || ""}${destination.hash || ""}` : "/workspace", { replace: true });
     } catch (err) {
       setError(err.message || "Login failed");
     } finally {
@@ -42,7 +44,7 @@ function Login() {
         <Link className="auth-brand" to="/" aria-label="CodeMeet home">
           <span className="auth-brand-mark" aria-hidden="true">{"</>"}</span><span>CodeMeet</span>
         </Link>
-        <span className="auth-nav-note">New to CodeMeet? <Link to="/signup">Create an account</Link></span>
+        <span className="auth-nav-note">New to CodeMeet? <Link to="/signup" state={location.state}>Create an account</Link></span>
       </header>
       <main className="auth-main">
         <section className="auth-intro">
@@ -82,7 +84,7 @@ function Login() {
         </button>
 
         <p className="auth-switch">
-          Don't have an account? <Link to="/signup">Sign up</Link>
+          Don't have an account? <Link to="/signup" state={location.state}>Sign up</Link>
         </p>
       </form>
       </main>
