@@ -1,6 +1,4 @@
 
-import { Link } from "react-router-dom";
-
 export default function Navbar({ onGetStarted }) {
   return (
     <header className="landing-nav">
@@ -14,7 +12,6 @@ export default function Navbar({ onGetStarted }) {
       <nav className="landing-nav-links" aria-label="Main navigation">
         <a href="#features">Features</a>
         <a href="#how-it-works">How it works</a>
-        <Link to="/ai-interview">AI Interview</Link>
       </nav>
 
       <button

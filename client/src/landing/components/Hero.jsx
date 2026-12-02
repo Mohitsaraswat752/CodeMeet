@@ -1,4 +1,5 @@
 import Mascot from "./Mascot";
+import { Link } from "react-router-dom";
 
 export default function Hero({ onGetStarted }) {
   return (
@@ -21,9 +22,9 @@ export default function Hero({ onGetStarted }) {
           <button className="primary-cta" type="button" onClick={onGetStarted}>
             Start collaborating <span aria-hidden="true">→</span>
           </button>
-          <a className="secondary-cta" href="#how-it-works">
-            See how it works <span aria-hidden="true">↓</span>
-          </a>
+          <Link className="secondary-cta" to="/ai-interview">
+            AI Interviewer <span aria-hidden="true">↗</span>
+          </Link>
         </div>
         <div className="hero-proof">
           <div className="avatar-stack" aria-hidden="true">
